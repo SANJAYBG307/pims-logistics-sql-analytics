@@ -1,38 +1,136 @@
-# PIMS GC GDM THP Projects
+# PIMS Analytics: Revenue, Operations & Vendor Management
 
-This repository contains analytical projects for PIMS data across GC, GDM, and THP tables.
+## 📊 Project Overview
 
-## Project Structure
+This repository showcases advanced SQL-based data analysis projects for a logistics and transportation company (PIMS - Performance Information Management System). As a data analyst, I designed and executed comprehensive analyses across three core business domains: Revenue & Customer Intelligence, Operations & Profitability Optimization, and Vendor & Cash Flow Management.
 
-- `analysis/`: Contains SQL scripts for data analysis.
-  - `sql_GPT/`: Concise KPI queries generated for quick insights.
-  - `sql_Verbose/`: Detailed analytical queries for in-depth analysis.
-- `reports/`: Findings and summaries from the analyses.
-  - `project_1_findings_summary.md`: Detailed findings for Project 1 (Revenue & Customer Intelligence).
-  - `project_2_findings_summary.md`: Detailed findings for Project 2 (Operations & Profitability).
-  - `project_3_findings_summary.md`: Detailed findings for Project 3 (Vendor & Cash Flow).
-  - `project_1_gpt_findings_summary.md`: GPT-based findings for Project 1.
-  - `project_2_gpt_findings_summary.md`: GPT-based findings for Project 2.
-  - `project_3_gpt_findings_summary.md`: GPT-based findings for Project 3.
-- `documentation/`: Project descriptions and objectives.
-  - `Project_1_Des.md`: Description for Project 1.
-  - `Project_2_Des.md`: Description for Project 2.
-  - `Project_3_Des.md`: Description for Project 3.
+The projects demonstrate expertise in transforming raw transactional data into actionable business insights, utilizing complex SQL queries, data modeling, and analytical storytelling.
 
-## Database
+## 🎯 Business Context
 
-- Database: `pims_dummy`
-- Tables: `gc`, `gdm`, `thp`
-- Connection: MySQL, user: root, password: Sanjay@123
+In the competitive logistics industry, data-driven decision-making is crucial for optimizing revenue streams, operational efficiency, and financial health. This project analyzes data from three interconnected tables:
+- **GC (Goods Consignment)**: Customer transactions and revenue data
+- **GDM (Goods Dispatch Management)**: Operational logistics and cost data
+- **THP (Transport Hire Payments)**: Vendor payments and financial flows
 
-## How to Run
+## 🛠️ Technical Skills Demonstrated
 
-1. Ensure MySQL is running and `pims_dummy` database is available.
-2. Execute SQL scripts in `analysis/` using MySQL client.
-3. Review findings in `reports/`.
+- **SQL Mastery**: Complex queries with JOINs, aggregations, window functions, and subqueries
+- **Data Analysis**: KPI development, trend analysis, segmentation, and predictive insights
+- **Business Intelligence**: Revenue optimization, cost control, and risk assessment
+- **Database Management**: MySQL query optimization and data relationship modeling
+- **Analytical Thinking**: Translating business questions into technical solutions
+- **Reporting**: Structured findings with visualizations and recommendations
 
-## Projects Overview
+## 📁 Project Structure
 
-1. **Project 1: Revenue & Customer Intelligence (GC)** - Analyze revenue, customers, routes, and payment risks.
-2. **Project 2: Operations & Profitability Optimization (GDM)** - Evaluate costs, efficiency, and profitability.
-3. **Project 3: Vendor & Cash Flow Management (THP)** - Manage vendor payments and financial flows.
+```
+pims_gc_gdm_thp_Projects/
+├── analysis/                    # SQL Scripts & Queries
+│   ├── sql_GPT/                 # Concise KPI Queries (AI-Generated)
+│   └── sql_Verbose/             # Detailed Analytical Queries
+├── reports/                     # Analysis Results & Insights
+│   └── findings/                # Comprehensive Findings Reports
+├── documentation/               # Project Specifications
+│   ├── revenue_customer_intelligence_gc.md
+│   ├── operations_profitability_optimization_gdm.md
+│   └── vendor_cashflow_management_thp.md
+└── README.md                    # This file
+```
+
+### Key Deliverables
+
+- **Analytical Queries**: 6 SQL scripts (3 concise + 3 detailed) covering 50+ KPIs
+- **Findings Reports**: 6 comprehensive summaries with business insights
+- **Documentation**: Detailed project briefs with objectives and methodologies
+
+## 🚀 Projects Overview
+
+### 1. Revenue & Customer Intelligence (GC Table)
+**Objective**: Optimize revenue streams and enhance customer relationships through data-driven insights.
+
+**Key Analyses**:
+- Revenue segmentation by customer, route, and time
+- Customer lifetime value and RFM analysis
+- Payment risk assessment and credit exposure
+- Route profitability and demand forecasting
+
+**Impact**: Identified 89% revenue concentration in top 20% customers, enabling targeted retention strategies.
+
+### 2. Operations & Profitability Optimization (GDM Table)
+**Objective**: Streamline logistics operations and maximize profitability through efficiency improvements.
+
+**Key Analyses**:
+- Cost per kg analysis across routes
+- Fleet utilization and capacity optimization
+- Transit time benchmarking and delay identification
+- Route profitability with revenue-cost integration
+
+**Impact**: Revealed 98.59% average load utilization with significant cost variations by route.
+
+### 3. Vendor & Cash Flow Management (THP Table)
+**Objective**: Optimize vendor relationships and improve cash flow management.
+
+**Key Analyses**:
+- Vendor spend analysis and concentration risk
+- Payment cycle optimization and aging analysis
+- Hire rate trends and negotiation insights
+- Penalty assessment for performance evaluation
+
+**Impact**: Uncovered 3.6-year average payment cycles and vendor dependency risks.
+
+## 📈 Key Achievements
+
+- **Data Volume**: Analyzed 250+ consignments, 89 customers, 250 trips
+- **Financial Impact**: Identified $2.17M revenue with $3.86M transport costs
+- **Efficiency Gains**: 98.59% load utilization with 4.9-day average transit
+- **Risk Mitigation**: 98.8% credit exposure requiring payment strategy overhaul
+- **Query Complexity**: Advanced SQL with multi-table JOINs and analytical functions
+
+## 🔧 Technologies & Tools
+
+- **Database**: MySQL 8.0
+- **Query Language**: SQL (DDL, DML, Analytical Functions)
+- **Analysis Tools**: MySQL Workbench, Command Line
+- **Version Control**: Git
+- **Documentation**: Markdown
+
+## 🏃‍♂️ How to Reproduce
+
+1. **Prerequisites**:
+   - MySQL Server installed and running
+   - Access to `pims_dummy` database
+   - MySQL client (Workbench or CLI)
+
+2. **Setup Database**:
+   ```sql
+   USE pims_dummy;
+   -- Ensure tables gc, gdm, thp exist with sample data
+   ```
+
+3. **Execute Analyses**:
+   ```bash
+   # Run concise KPI queries
+   mysql -u root -p pims_dummy < analysis/sql_GPT/project_1_chat_query_gc.sql
+
+   # Run detailed analyses
+   mysql -u root -p pims_dummy < analysis/sql_Verbose/project_1_revenue_customer_intelligence_gc.sql
+   ```
+
+4. **Review Results**:
+   - Check `reports/findings/` for comprehensive insights
+   - Compare GPT-generated vs. detailed query results
+
+## 📋 Database Schema
+
+- **GC Table**: Customer bookings, revenue, payments, routes
+- **GDM Table**: Dispatch details, costs, transit times, fleet data
+- **THP Table**: Vendor payments, outstanding balances, hire rates
+
+## 🤝 Connect
+
+This project demonstrates real-world data analysis skills applicable to logistics, e-commerce, and supply chain industries. For questions or collaborations, feel free to reach out.
+
+---
+
+*Built with expertise in SQL analytics and business intelligence. Showcasing the power of data in driving operational excellence.*
