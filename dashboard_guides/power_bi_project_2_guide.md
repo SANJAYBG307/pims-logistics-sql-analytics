@@ -1,42 +1,34 @@
 # Power BI Dashboard Guide for Project 2: Operations & Profitability Optimization (GDM)
 
-## Introduction to Power BI (Continued)
-Building on Project 1, focus on operational KPIs.
+## Data Scope Aligned to Updated SQL_GPT
+Use gdm as base and include gc for route-level revenue mapping.
 
-## Step 1: Open Power BI and Connect
-Same as Project 1, connect to MySQL pims_dummy.
+## Step 1: Connect and Load
+1. Connect to MySQL database pims_dummy.
+2. Load tables gdm and gc.
 
-## Step 2: Load Data
-1. Select gdm table.
-2. In Power Query, paste sql_GPT query for Project 2.
-3. Close & Apply.
+## Step 2: Create Measures
+Add these core measures:
+- Total Transport Cost = SUM(gdm[hire_expense])
+- Cost per KG = DIVIDE(SUM(gdm[hire_expense]), SUM(gdm[NetWeight]))
+- Avg Transit Time = AVERAGE(gdm[days_taken])
+- Total Trips = COUNTROWS(gdm)
+- Avg Load Utilization Percent = AVERAGE(DIVIDE(gdm[NetWeight], gdm[GrossWeight])) * 100
 
-## Step 3: Dimensions and Measures
-- **Dimensions**: FromCity, ToCity, TruckNo (for grouping).
-- **Measures**: hire_expense, NetWeight, days_taken (for calculations).
-- **Create Measures**: Right-click in Fields > New Measure.
+For route profitability (same logic as updated SQL_GPT), create route key columns in both tables:
+- RouteKey = [FromCity] & "|" & [ToCity]
 
-**Required Formulas**:
-- Cost per KG: `Cost per KG = DIVIDE(SUM(gdm[hire_expense]), SUM(gdm[NetWeight]))`
-- Avg Transit Time: `Avg Transit = AVERAGE(gdm[days_taken])`
-- Load Factor: `Load Factor = AVERAGE(DIVIDE(gdm[NetWeight], gdm[GrossWeight])) * 100`
+Then create:
+- GC Route Revenue = SUM(gc[Freight])
+- GDM Route Cost = SUM(gdm[hire_expense])
+- Route Profit = [GC Route Revenue] - [GDM Route Cost]
 
-## Step 4: Build Dashboard
-**Visuals**:
-- **Card**: Total Cost, Avg Transit Time, Load Factor (use measures).
-- **Bar Chart**: Trips per Truck – Dimension: TruckNo; Measure: COUNT(gdm[TruckNo]).
-- **Line Chart**: Cost per KG by Route – Dimensions: FromCity, ToCity; Measure: Cost per KG.
-- **Table**: Route Profitability – Dimensions: FromCity, ToCity; Measures: Revenue (from joined GC), Cost.
-- **Gauge**: Load Utilization – Measure: Load Factor.
+## Step 3: Build Visuals
+1. KPI cards: Total Transport Cost, Cost per KG, Avg Transit Time, Total Trips, Avg Load Utilization Percent.
+2. Bar chart: Trips per TruckNo.
+3. Table: Route profitability with FromCity, ToCity, GC Route Revenue, GDM Route Cost, Route Profit.
+4. Bar chart: Cost per route using SUM(hire_expense).
+5. Bar chart: Avg transit time per route using AVG(days_taken).
 
-**Concept**: Gauges show progress toward goals.
-
-## Step 6: Professional Layout Design
-1. **Arrange Visuals**: Cards top-left, Bar/Line charts center, Table bottom.
-2. **Colors**: Green theme for efficiency.
-3. **Fonts**: Consistent 14pt for titles.
-4. **Spacing**: Equal padding; Group related visuals.
-5. **Add Icons**: Use KPI icons for Cards.
-6. **Responsive**: Ensure mobile view (View > Mobile Layout).
-
-**Concept**: Professional designs highlight key metrics.
+## Step 4: Interpretation Note
+Because profitability is based on route-level matching (not shipment-level keys), treat route profit as directional analysis.

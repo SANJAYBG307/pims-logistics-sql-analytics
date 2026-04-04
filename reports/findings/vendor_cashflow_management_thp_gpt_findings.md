@@ -17,24 +17,17 @@ Top Vendors by Spend:
 4. Vendor 20345: 252,300
 5. Vendor 20082: 143,000
 
-## Outstanding Payables by Vendor
+## Hire Amount Trend by Month
 
-Top Outstanding Vendors:
-1. Vendor 20033: 2,017,368
-2. Vendor 20067: 17,000
-3. Vendor 20302: 5,500
+Highest Months by Average Hire Amount:
+1. 2023-04: 72,000.00
+2. 2022-12: 34,000.00
+3. 2024-06: 30,598.00
+4. 2022-09: 17,837.96
+5. 2022-08: 16,360.30
 
-## Hire Rate Trend by Financial Year
-
-- 2020-2021: 3.76
-- 2021-2022: 0.62
-- 2022-2023: 2.57
-- 2023-2024: 1.67
-- 2024-2025: 14.67
-
-## Payment Status Analysis
-
-- Status P (Paid): 250 transactions, Total Paid 2,273,453
+Lowest/Notable Month:
+- 2021-11: 0.00
 
 ## Vendor Performance (Penalties)
 
@@ -45,5 +38,5 @@ Top Outstanding Vendors:
 - High outstanding payables indicate cash flow issues.
 - Extremely long average payment cycle suggests delayed payments.
 - One vendor dominates spend and outstanding amounts.
-- Hire rates fluctuate significantly by year.
-- No penalties recorded, which may indicate good performance or lack of tracking.
+- Hire amount trend is irregular across months, with sharp spikes in selected periods.
+- No penalties recorded, which may indicate strong compliance or missing penalty capture logic.

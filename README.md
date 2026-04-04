@@ -50,12 +50,12 @@ pims_gc_gdm_thp_Projects/
 **Objective**: Optimize revenue streams and enhance customer relationships through data-driven insights.
 
 **Key Analyses**:
-- Revenue segmentation by customer, route, and time
-- Customer lifetime value and RFM analysis
-- Payment risk assessment and credit exposure
-- Route profitability and demand forecasting
+- Revenue segmentation by customer and route
+- Booking demand concentration across routes
+- Payment mix and credit exposure analysis
+- Delivery percentage tracking using operational status flags
 
-**Impact**: Identified 89% revenue concentration in top 20% customers, enabling targeted retention strategies.
+**Impact**: Confirmed total revenue of 2,170,895 with 98.80% credit-linked revenue, highlighting receivables risk.
 
 ### 2. Operations & Profitability Optimization (GDM Table)
 **Objective**: Streamline logistics operations and maximize profitability through efficiency improvements.
@@ -64,9 +64,9 @@ pims_gc_gdm_thp_Projects/
 - Cost per kg analysis across routes
 - Fleet utilization and capacity optimization
 - Transit time benchmarking and delay identification
-- Route profitability with revenue-cost integration
+- Route profitability with GC-GDM route mapping
 
-**Impact**: Revealed 98.59% average load utilization with significant cost variations by route.
+**Impact**: Revealed 98.59% average load utilization with strong route-level cost and profit variation.
 
 ### 3. Vendor & Cash Flow Management (THP Table)
 **Objective**: Optimize vendor relationships and improve cash flow management.
@@ -74,7 +74,7 @@ pims_gc_gdm_thp_Projects/
 **Key Analyses**:
 - Vendor spend analysis and concentration risk
 - Payment cycle optimization and aging analysis
-- Hire rate trends and negotiation insights
+- Monthly hire amount trend analysis
 - Penalty assessment for performance evaluation
 
 **Impact**: Uncovered 3.6-year average payment cycles and vendor dependency risks.
@@ -110,16 +110,19 @@ pims_gc_gdm_thp_Projects/
 
 3. **Execute Analyses**:
    ```bash
-   # Run concise KPI queries
-   mysql -u root -p pims_dummy < analysis/sql_GPT/project_1_chat_query_gc.sql
+   # PowerShell-safe execution for concise KPI scripts
+   mysql -u root -p -e "source analysis/sql_GPT/project_1_chat_query_gc.sql"
+   mysql -u root -p -e "source analysis/sql_GPT/project_2_chat_query_gdm.sql"
+   mysql -u root -p -e "source analysis/sql_GPT/project_3_chat_query_thp.sql"
 
-   # Run detailed analyses
-   mysql -u root -p pims_dummy < analysis/sql_Verbose/project_1_revenue_customer_intelligence_gc.sql
+   # Optional: run detailed analyses
+   mysql -u root -p -e "source analysis/sql_Verbose/project_1_revenue_customer_intelligence_gc.sql"
    ```
 
 4. **Review Results**:
    - Check `reports/findings/` for comprehensive insights
    - Compare GPT-generated vs. detailed query results
+   - Use dashboard guides under `dashboard_guides/` to create aligned Power BI and Tableau views
 
 ## 📋 Database Schema
 

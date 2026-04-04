@@ -26,7 +26,7 @@ FROM thp;
 
 /* Business Questions */
 
--- Q1. Vendor Spend Analysis
+-- Total spend per vendor
 SELECT 
     lp_vendor AS vendor,
     SUM(HireAmount) AS total_spend
@@ -34,34 +34,25 @@ FROM thp
 GROUP BY lp_vendor
 ORDER BY total_spend DESC;
 
--- Q2. Outstanding Payables by Vendor
+
+-- Total outstanding amount
+SELECT 
+    SUM(balance_amt) AS total_outstanding
+FROM thp;
+
+
+-- Hire amount trend over time
+SELECT 
+    DATE_FORMAT(OrderDate, '%Y-%m') AS month,
+    AVG(HireAmount) AS avg_hire_amount
+FROM thp
+GROUP BY month
+ORDER BY month;
+
+
+-- Total penalties per vendor
 SELECT 
     lp_vendor AS vendor,
-    SUM(balance_amt) AS outstanding_amount
-FROM thp
-GROUP BY lp_vendor
-ORDER BY outstanding_amount DESC;
-
--- Q3. Hire Rate Trend (Year-wise)
-SELECT 
-    financial_year,
-    AVG(hire_per_kg) AS avg_rate
-FROM thp
-GROUP BY financial_year
-ORDER BY financial_year;
-
--- Q4. Payment Status Analysis
-SELECT 
-    Status,
-    COUNT(*) AS total_transactions,
-    SUM(paid_amt) AS total_paid
-FROM thp
-GROUP BY Status;
-
--- Q5. Vendor Performance (Penalty)
-SELECT 
-    lp_vendor AS vendor,
-    COUNT(*) AS total_orders,
     SUM(DelayPenalty) AS total_penalty
 FROM thp
 GROUP BY lp_vendor

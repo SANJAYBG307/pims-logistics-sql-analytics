@@ -1,35 +1,36 @@
 # Power BI Dashboard Guide for Project 3: Vendor & Cash Flow Management (THP)
 
-## Step 1-2: Same as Project 1
-Connect to MySQL, load thp table with sql_GPT query.
+## Data Scope Aligned to Updated SQL_GPT
+Use thp and match these corrected outputs:
+- Total vendor spend
+- Total outstanding payables
+- Average payment cycle from OrderDate
+- Total TDS and average hire rate per KG
+- Spend by vendor, monthly hire amount trend, and penalties by vendor
 
-## Step 3: Dimensions and Measures
-- **Dimensions**: lp_vendor, financial_year, Status (for grouping).
-- **Measures**: HireAmount, balance_amt, OrderDate (for calculations).
-- **Create Measures**: Right-click > New Measure.
+## Step 1: Connect and Load
+1. Connect to MySQL database pims_dummy.
+2. Load table thp.
 
-**Required Formulas**:
-- Total Spend: `Total Spend = SUM(thp[HireAmount])`
-- Outstanding Payables: `Outstanding = SUM(thp[balance_amt])`
-- Avg Payment Cycle: `Avg Cycle = AVERAGE(DATEDIFF(TODAY(), thp[OrderDate]))` (approximate).
-- Hire Rate per KG: `Avg Rate = AVERAGE(thp[hire_per_kg])`
+## Step 2: Create Measures
+- Total Spend = SUM(thp[HireAmount])
+- Outstanding = SUM(thp[balance_amt])
+- Avg Payment Cycle Days = AVERAGEX(thp, DATEDIFF(thp[OrderDate], TODAY(), DAY) * -1)
+- Total TDS = SUM(thp[tds_amt])
+- Avg Hire Rate per KG = AVERAGE(thp[hire_per_kg])
+- Total Penalty = SUM(thp[DelayPenalty])
 
-## Step 4: Build Dashboard
-**Visuals**:
-- **Card**: Total Spend, Outstanding, Avg Payment Cycle (use measures).
-- **Bar Chart**: Vendor Spend – Dimension: lp_vendor; Measure: SUM(HireAmount).
-- **Table**: Outstanding by Vendor – Dimension: lp_vendor; Measure: SUM(balance_amt).
-- **Line Chart**: Hire Rate Trend – Dimension: financial_year; Measure: Avg Rate.
-- **Pie Chart**: Payment Status – Dimension: Status; Measure: SUM(paid_amt).
+Create Month label for trend:
+- Month = FORMAT(thp[OrderDate], "yyyy-MM")
 
-**Concept**: Trends show changes over time.
+## Step 3: Build Visuals
+1. KPI cards: Total Spend, Outstanding, Avg Payment Cycle Days, Total TDS, Avg Hire Rate per KG.
+2. Bar chart: Vendor spend by lp_vendor using SUM(HireAmount).
+3. Card/Table: Outstanding amount (total and by vendor if needed).
+4. Line chart: Monthly average hire amount using Month and AVERAGE(HireAmount).
+5. Bar chart: Penalty by vendor using SUM(DelayPenalty).
 
-## Step 5: Professional Layout Design
-1. **Arrange Visuals**: Financial Cards top, Charts in rows.
-2. **Colors**: Red theme for alerts (high payables).
-3. **Fonts**: Bold for KPIs.
-4. **Spacing**: Wide margins for focus.
-5. **Add Shapes**: Rectangles for sections.
-6. **Tooltips**: Custom tooltips for details.
-
-**Concept**: Financial dashboards need clarity for decisions.
+## Step 4: Layout
+1. Place KPI cards in first row.
+2. Keep vendor spend and monthly trend as primary charts.
+3. Keep penalty chart as monitoring visual (expected near zero based on current data).

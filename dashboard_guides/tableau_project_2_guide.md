@@ -1,34 +1,29 @@
 # Tableau Dashboard Guide for Project 2: Operations & Profitability Optimization (GDM)
 
-## Step 1-3: Same as Project 1
-Connect to MySQL, use sql_Verbose query for Project 2.
+## Data Scope Aligned to Updated SQL_GPT
+Use gdm for operational KPIs and combine gc for route revenue mapping.
 
-## Step 4: Dimensions and Measures
-- **Dimensions**: FromCity, ToCity, TruckNo.
-- **Measures**: hire_expense, NetWeight, days_taken.
-- **Create Calculated Fields**: Right-click > Create > Calculated Field.
+## Step 1: Connect and Load
+1. Connect Tableau to MySQL database pims_dummy.
+2. Load gdm and gc.
+3. Create relationship on FromCity and ToCity.
 
-**Required Formulas**:
-- Cost per KG: `[hire_expense] / [NetWeight]`
-- Avg Transit Time: `AVG([days_taken])`
-- Load Factor: `AVG([NetWeight] / [GrossWeight]) * 100`
-- Profit: `[Revenue] - [hire_expense]` (if joined).
+## Step 2: Calculated Fields
+- Total Transport Cost: SUM([hire_expense])
+- Cost per KG: SUM([hire_expense]) / SUM([NetWeight])
+- Avg Transit Time: AVG([days_taken])
+- Total Trips: COUNT([GdmId])
+- Avg Load Utilization Percent: AVG([NetWeight] / [GrossWeight]) * 100
+- GC Route Revenue: SUM([gc].[Freight])
+- GDM Route Cost: SUM([hire_expense])
+- Route Profit: [GC Route Revenue] - [GDM Route Cost]
 
-## Step 5: Create Sheets
-**Sheets**:
-- **Cost Analysis**: Line chart – GdmDate, SUM(hire_expense).
-- **Transit Times**: Box Plot – FromCity, days_taken.
-- **Truck Utilization**: Bar chart – TruckNo, COUNT(Trips).
-- **Profitability**: Scatter plot – FromCity/ToCity, SUM(Revenue), SUM(Cost).
+## Step 3: Build Sheets
+1. KPI tiles for cost, cost per KG, transit, trips, utilization.
+2. Trips per truck bar chart using [TruckNo].
+3. Route cost chart using [FromCity]-[ToCity] and SUM([hire_expense]).
+4. Avg transit by route chart using AVG([days_taken]).
+5. Route profitability table with revenue, cost, and profit.
 
-**Concept**: Box plots show data distribution.
-
-## Step 6: Professional Layout Design
-1. **Arrange Sheets**: Grid layout for comparisons.
-2. **Colors**: Diverging palette for performance.
-3. **Fonts**: Consistent across sheets.
-4. **Spacing**: Inner padding for clarity.
-5. **Add Legends**: For charts.
-6. **Actions**: Dashboard > Actions for interactivity.
-
-**Concept**: Operational dashboards need quick insights.
+## Step 4: Interpretation
+Route profitability is route-mapped, so use it as directional insight rather than invoice-level profit.

@@ -1,80 +1,45 @@
 # Power BI Dashboard Guide for Project 1: Revenue & Customer Intelligence (GC)
 
-## Introduction to Power BI
-Power BI is a business intelligence tool by Microsoft for creating interactive dashboards. It connects to data sources, visualizes data, and shares insights.
+## Data Scope Aligned to Updated SQL_GPT
+Build the dashboard from table gc and match these validated outputs:
+- Total revenue, total consignments, total customers
+- Payment split by Payment
+- Customer revenue using cnr
+- Route bookings using FromCity and ToCity
+- Delivery proxy using loaded = 'Y'
 
-**Key Concepts**:
-- **Report**: Your dashboard canvas.
-- **Visuals**: Charts, graphs, tables.
-- **Fields**: Data columns.
-- **Filters**: To narrow data.
-- **Dimensions**: Categorical fields (e.g., Customer Name, City) for grouping.
-- **Measures**: Quantitative fields (e.g., Sum of Revenue) for calculations.
+## Step 1: Connect to MySQL
+1. Open Power BI Desktop.
+2. Go to Home > Get Data > MySQL database.
+3. Enter server and database pims_dummy.
+4. Load table gc.
 
-## Step 1: Install and Open Power BI
-1. Download Power BI Desktop from [powerbi.microsoft.com](https://powerbi.microsoft.com).
-2. Install and open it.
-3. Sign in with a Microsoft account (free).
+## Step 2: Create Measures
+Add these DAX measures:
+- Total Revenue = SUM(gc[Freight])
+- Total Consignments = COUNTROWS(gc)
+- Total Customers = DISTINCTCOUNT(gc[cnr])
+- Avg Freight = AVERAGE(gc[Freight])
+- Credit Revenue = CALCULATE(SUM(gc[Freight]), gc[Payment] IN {"TBB", "TO PAY"})
+- Credit Ratio = DIVIDE([Credit Revenue], [Total Revenue])
+- Delivered Count = CALCULATE(COUNTROWS(gc), gc[loaded] = "Y")
+- Delivery Percentage = DIVIDE([Delivered Count], [Total Consignments])
 
-## Step 2: Connect to MySQL Database
-1. In Power BI, click **Home** tab > **Get Data** > **More...**.
-2. Select **Database** > **MySQL database** > **Connect**.
-3. Enter:
-   - Server: localhost (or your MySQL server)
-   - Database: pims_dummy
-   - Username: root
-   - Password: Sanjay@123
-4. Click **OK** > **DirectQuery** (for live data) or **Import** (for static data).
+## Step 3: Build Visuals
+1. KPI Cards: Total Revenue, Total Consignments, Total Customers, Avg Freight, Delivery Percentage.
+2. Table: Top customers with cnr and SUM(Freight), sorted descending.
+3. Clustered bar chart: Route bookings using FromCity-ToCity and COUNTROWS(gc).
+4. Clustered bar chart: Route revenue using FromCity-ToCity and SUM(Freight).
+5. Donut chart: Payment split by Payment and SUM(Freight).
 
-**Concept**: DirectQuery pulls live data; Import loads a snapshot.
+## Step 4: Recommended Filters
+- Payment
+- FromCity
+- ToCity
 
-## Step 3: Load Data from sql_GPT Query
-1. In the Navigator window, select tables: gc.
-2. Click **Transform Data** to open Power Query.
-3. In Power Query, click **Home** > **Advanced Editor**.
-4. Paste your sql_GPT query for Project 1 (from project_1_chat_query_gc.sql).
-5. Click **Done** > **Close & Apply**.
+## Step 5: Layout
+1. Put KPI cards in the top row.
+2. Keep customer table on the left and route charts center-right.
+3. Keep payment donut on the right for quick mix view.
 
-**Concept**: Power Query cleans/transforms data before loading.
-
-## Step 4: Understand Dimensions and Measures
-- **Dimensions**: Drag to Axis/Category (e.g., cnr for Customer, FromCity for Route).
-- **Measures**: Drag to Values (e.g., Freight for Sum).
-- **Create Measures**: In Fields pane, right-click > New Measure. Use DAX formulas.
-
-**Required Formulas**:
-- Total Revenue: `Total Revenue = SUM(gc[Freight])`
-- Avg Freight: `Avg Freight = AVERAGE(gc[Freight])`
-- Credit Ratio: `Credit Ratio = DIVIDE(SUMX(FILTER(gc, gc[Payment] = "TBB" || gc[Payment] = "TO PAY"), gc[Freight]), SUM(gc[Freight]))`
-
-## Step 5: Build the Dashboard
-1. In the Report view, drag fields to create visuals.
-
-**Key Visuals**:
-- **Card**: Total Revenue – Drag "Freight" to Card, apply SUM measure.
-- **Table**: Top Customers – Dimensions: cnr; Measure: SUM(Freight).
-- **Bar Chart**: Revenue by Route – Dimensions: FromCity, ToCity; Measure: SUM(Freight).
-- **Line Chart**: Monthly Revenue – Dimension: Invoicedate (grouped by month); Measure: SUM(Freight).
-- **Pie Chart**: Payment Breakdown – Dimension: Payment; Measure: SUM(Freight).
-
-2. Add titles: Click visual > Format > Title > Enter name.
-3. Add filters: Drag fields to Filters pane (e.g., filter by Payment).
-
-**Concept**: Visuals represent data; interactivity via filters/slicers.
-
-## Step 6: Professional Layout Design
-1. **Arrange Visuals**: Place Cards at top, Charts below in a grid (2x2).
-2. **Colors**: Use blue theme (Format > Theme > Select blue).
-3. **Fonts**: Title: 18pt Bold; Labels: 12pt.
-4. **Spacing**: 10px margins; Align left.
-5. **Add Background**: Light gray background for readability.
-6. **Branding**: Add company logo via Image visual.
-
-**Concept**: Clean layouts improve user experience.
-
-## Tips
-- Use DAX for calculations (e.g., SUM for totals).
-- Refresh data: Home > Refresh.
-- Learn: Power BI has free tutorials.
-
-This creates a summary dashboard for Project 1 KPIs.
+This layout matches the corrected Project 1 sql_GPT query logic.

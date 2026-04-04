@@ -4,11 +4,10 @@
 
 - Total Revenue: 2,170,895
 - Total Consignments: 250
-- Total Customers: 89
+- Total Customers (Consignor): 89
 - Average Freight per Consignment: 8,683.58
-- Credit Revenue Share: 98.80% (2,144,770)
-- Cash/Prepaid Revenue Share: 1.20% (26,125)
-- Best Revenue Month: 2023-10 (539,460)
+- Credit Revenue Share (TBB + TO PAY): 98.80% (2,144,770)
+- Cash/Prepaid Revenue Share (PAID): 1.20% (26,125)
 
 ## Payment Breakdown
 
@@ -25,33 +24,28 @@
 4. M S METALS STEELS PRIVATE LIMITED-BNG: 100,965
 5. METAL STORAGE SYSTEMS PVT LTD-BNG: 46,000
 
-## Top Routes by Shipments
+## Route Performance
 
-1. BANGALORE -> BHIWANDI: 98 shipments, 409,684 revenue
-2. HYDERABAD -> VIJAYAWADA: 67 shipments, 397,980 revenue
-3. BANGALORE -> CHENNAI: 31 shipments, 99,530 revenue
+Top Routes by Bookings:
+1. BANGALORE -> BHIWANDI: 98 bookings
+2. HYDERABAD -> VIJAYAWADA: 67 bookings
+3. BANGALORE -> CHENNAI: 31 bookings
 
-## Top Routes by Revenue
-
-1. BANGALORE -> DAMAN: 26 shipments, 715,115 revenue
-2. BANGALORE -> BHIWANDI: 98 shipments, 409,684 revenue
-3. HYDERABAD -> VIJAYAWADA: 67 shipments, 397,980 revenue
+Top Routes by Revenue:
+1. BANGALORE -> DAMAN: 715,115
+2. BANGALORE -> BHIWANDI: 409,684
+3. HYDERABAD -> VIJAYAWADA: 397,980
+4. BANGALORE -> MUMBAI: 212,000
+5. HYDERABAD -> NANDED: 125,280
 
 ## Delivery Performance
 
-- Total GC Records: 250
-- Dispatched (with GdmId): 0 (No linkage found)
-
-## Monthly Revenue Trend
-
-- 2023-10: 539,460 (Peak month)
-- 2023-11: 46,000
-- 2022-06: 100,965
-- And other months as listed above.
+- Total Bookings: 250
+- Delivered Count (loaded = 'Y'): 3
+- Delivery Percentage: 1.20%
 
 ## Business Insights
 
-- Revenue is highly concentrated with top customers and routes.
-- Credit-based payments dominate, indicating high financial risk.
-- Most shipments are not linked to dispatch data, limiting delivery insights.
-- Seasonal peaks in revenue, with October 2023 being the highest.
+- Revenue is concentrated in a small set of customers and routes.
+- Credit-heavy payment terms dominate revenue and increase working-capital risk.
+- Delivery flag usage in GC is very low, so delivery-status data quality should be validated before SLA reporting.

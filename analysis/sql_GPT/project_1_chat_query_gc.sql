@@ -32,48 +32,44 @@ FROM gc;
 
 /* Business Questions */
 
--- Q1. Revenue by Customer (Top Customers)
+-- Total Revenue generated
+SELECT 
+    SUM(Freight) AS total_revenue
+FROM gc;
+
+-- Revenue by customer (top customers)
 SELECT 
     cnr AS customer,
-    SUM(Freight) AS total_revenue
+    SUM(Freight) AS customer_revenue
 FROM gc
 GROUP BY cnr
-ORDER BY total_revenue DESC
-LIMIT 10;
+ORDER BY customer_revenue DESC;
 
--- Q2. Customer Segmentation (Frequency + Revenue)
-SELECT 
-    cnr AS customer,
-    COUNT(*) AS total_bookings,
-    SUM(Freight) AS total_revenue
-FROM gc
-GROUP BY cnr
-ORDER BY total_revenue DESC;
-
--- Q3. Route Analysis (Volume + Revenue)
+-- Number of bookings per route (demand)
 SELECT 
     FromCity,
     ToCity,
-    COUNT(*) AS total_shipments,
-    SUM(Freight) AS total_revenue
+    COUNT(*) AS total_bookings
 FROM gc
 GROUP BY FromCity, ToCity
-ORDER BY total_shipments DESC;
+ORDER BY total_bookings DESC;
 
--- Q4. Delivery Performance (Using GDM link)
+-- Delivery success rate
 SELECT 
-    COUNT(*) AS total_gc,
-    SUM(CASE WHEN GdmId IS NOT NULL THEN 1 ELSE 0 END) AS dispatched_gc
+    COUNT(*) AS total_bookings,
+    SUM(CASE WHEN loaded = 'Y' THEN 1 ELSE 0 END) AS delivered_count,
+    (SUM(CASE WHEN loaded = 'Y' THEN 1 ELSE 0 END) * 100.0 / COUNT(*)) AS delivery_percentage
 FROM gc;
 
--- Q5. Monthly Revenue Trend
+-- Revenue split by payment terms (cash vs credit)
 SELECT 
-    DATE_FORMAT(Invoicedate, '%Y-%m') AS month,
-    SUM(Freight) AS monthly_revenue
+    Payment,
+    SUM(Freight) AS revenue
 FROM gc
-WHERE Invoicedate IS NOT NULL
-GROUP BY month
-ORDER BY month;
+GROUP BY Payment;
+
+
+
 
 
 
