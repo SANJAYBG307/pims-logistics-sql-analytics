@@ -1,162 +1,88 @@
-# Project 1 GPT Findings Summary
+# Project 1 Findings Summary
 
-## KPI's
+## 📊 KPI Dashboard
 
-### 1. Total Revenue
+| KPI | Value |
+|---|---:|
+| Total Revenue | 2,170,895 |
+| Total Number of Consignments | 250 |
+| Total Customers (Consignor) | 89 |
+| Average Freight per Consignment | 8,683.58 |
 
-- Total Revenue: 2,170,895
+### 💳 Credit vs Cash Ratio (Payment Type)
 
-### 2. Total Number of Consignments
+| Payment Type | Consignments | Revenue |
+|---|---:|---:|
+| FOC | 1 | 0 |
+| PAID | 8 | 26,125 |
+| TBB | 125 | 1,564,901 |
+| TO PAY | 116 | 579,869 |
 
-- Total Consignments: 250
+## ❓ Business Questions and Answers
 
-### 3. Total Customers (Consignor)
+### 1. Total Revenue Generated
 
-- Total Customers (Consignor): 89
+| Metric | Value |
+|---|---:|
+| Total Revenue | 2,170,895 |
 
-### 4. Credit vs Cash Ratio (Payment Type)
+### 2. Revenue by Customer (Top Customers)
 
-- FOC: 1 consignment, 0 revenue
-- PAID: 8 consignments, 26,125 revenue
-- TBB: 125 consignments, 1,564,901 revenue
-- TO PAY: 116 consignments, 579,869 revenue
+| Rank | Customer | Revenue |
+|---:|---|---:|
+| 1 | SUDARSHAN CHEMPRO P LTD | 690,353 |
+| 2 | INFINITI RETAIL LIMITED-HYD | 539,460 |
+| 3 | SUDARSHAN PINE PRODUCTS PVT LTD-BNG | 265,437 |
+| 4 | M S METALS STEELS PRIVATE LIMITED-BNG | 100,965 |
+| 5 | METAL STORAGE SYSTEMS PVT LTD-BNG | 46,000 |
+| 6 | MUNDRA ENTERPRISES | 44,575 |
+| 7 | AMY ENTERPRISES-BNG | 30,000 |
+| 8 | MAX CHEM PHARMA | 28,745 |
+| 9 | KALAPURNA IMPEX | 26,990 |
+| 10 | JINDAL ALUMINIUM LTD | 24,000 |
 
-### 5. Average Freight per Consignment
+Note: Full ranked customer output includes 89 customers from the SQL result.
 
-- Average Freight per Consignment: 8,683.58
+### 3. Number of Bookings per Route (Demand)
 
-## Business Questions
+| Rank | Route | Bookings |
+|---:|---|---:|
+| 1 | BANGALORE -> BHIWANDI | 98 |
+| 2 | HYDERABAD -> VIJAYAWADA | 67 |
+| 3 | BANGALORE -> CHENNAI | 31 |
+| 4 | BANGALORE -> DAMAN | 26 |
+| 5 | HYDERABAD -> NANDED | 9 |
+| 6 | BANGALORE -> MUMBAI | 8 |
+| 7 | BANGALORE -> HYDERABAD | 3 |
+| 8 | SAKINAKA -> BANGALORE | 1 |
+| 9 | VASHI -> BANGALORE | 1 |
+| 10 | NELLORE -> NELLORE | 1 |
+| 11 | BANGALORE -> TARAPUR | 1 |
+| 12 | BANGALORE -> KOLHAPUR | 1 |
+| 13 | BANGALORE -> PUNE | 1 |
+| 14 | HYDERABAD -> NAGPUR | 1 |
+| 15 | ANANTAPUR -> BANGALORE | 1 |
 
-### 1. Total Revenue generated
+### 4. Delivery Success Rate
 
-- Total Revenue: 2,170,895
+| Metric | Value |
+|---|---:|
+| Total Bookings | 250 |
+| Delivered Count (loaded = 'Y') | 3 |
+| Delivery Percentage | 1.20% |
 
-### 2. Revenue by customer (top customers)
+### 5. Revenue Split by Payment Terms (Cash vs Credit)
 
-1. SUDARSHAN CHEMPRO P LTD: 690,353
-2. INFINITI RETAIL LIMITED-HYD: 539,460
-3. SUDARSHAN PINE PRODUCTS PVT LTD-BNG: 265,437
-4. M S METALS STEELS PRIVATE LIMITED-BNG: 100,965
-5. METAL STORAGE SYSTEMS PVT LTD-BNG: 46,000
-6. MUNDRA ENTERPRISES: 44,575
-7. AMY ENTERPRISES-BNG: 30,000
-8. MAX CHEM PHARMA: 28,745
-9. KALAPURNA IMPEX: 26,990
-10. JINDAL ALUMINIUM LTD: 24,000
-11. SAGAR PACKAGING-BNG: 23,000
-12. SONIA ORGANICS: 19,390
-13. SUPRAVENI CHEMICALS PVT LTD: 18,000
-14. TADIMETY AROMATICS PVT LTD-BNG: 18,000
-15. BIMAL CORPORATION-BNG: 16,610
-16. RAJ ENTERPRISES-BNG: 16,335
-17. E S TRADING COMPANY: 16,000
-18. KAROMAS AROMATICS-BNG: 15,908
-19. MARUTHI INTERNATIONAL-BNG: 14,800
-20. NAKUL CHEMICAL INDUSTRIES-BNG: 13,750
-21. INFINITI RETAIL LIMITED-CHE: 12,286
-22. DYNARX TECHNOLOGY (I) LTD: 10,000
-23. S D AND COMPANY-BNG: 9,300
-24. MERREDIAN ENTERPRISES-BNG: 8,750
-25. SURESH FLAVOURS AND EXT P LTD: 8,250
-26. K B N RETAILS-BNG: 8,100
-27. MANJUNATA TRADERS-BNG: 8,000
-28. K M C TRADERS-BNG: 7,875
-29. UNITED CHEMICALS AND PERFUMES-BNG: 7,790
-30. PRINCE NOVELTIES-BNG: 7,575
-31. SIFLON DRUGS-ANP: 7,560
-32. V VALVE SOLUTIONS-BNG: 7,500
-33. DOLPHIN CHEM INTERNATIONAL-BNG: 7,145
-34. MYSTICAL BIOTECH PVT LTD-BNG: 7,010
-35. C G INDUSTRIES-BNG: 6,100
-36. COLOR FLEX-BNG: 5,850
-37. CIPLA LIMITED: 5,500
-38. SOMU CHEMICALS AND PHARMACEUTICALS PVT LTD: 5,500
-39. S P PLASTICS-BNG: 4,200
-40. SYNERGIE INGREDIETS-BNG: 3,510
-41. DELHI ENTERPRISES-BNG: 3,300
-42. S L V MARKETING-BNG: 3,250
-43. HI ALT EXPERT INDIA-BNG: 2,750
-44. GREEN CHEF APPLIANCES LIMITED: 2,700
-45. NANDAVARA ORGANICS: 2,600
-46. IMPEL FRAGRANCES-BNG: 2,475
-47. D S P INDUSTRIES: 2,300
-48. NEELKANTH TRADERS-VAS: 2,295
-49. DOLPHIN SCREENS-BNG: 2,240
-50. P M C CORPORATION: 2,050
-51. SHREE SATI REFRIGRATION CO-BNG: 2,000
-52. STIKON-BNG: 2,000
-53. BHAGYASHREE COLOURS P LTD: 1,800
-54. VESPER PHARMACEUTICALS-BNG: 1,650
-55. TECHNO BUILD COVER PRIVATE LIMITED-BNG: 1,430
-56. ARIHANT TRADING COMPANY: 1,425
-57. Z R A TOOLING SOLUTIONS-BNG: 1,375
-58. GLOBAL SPECIALITIES: 1,210
-59. M R B LACE PRODUCTS-BNG: 1,200
-60. RESONANCE LABORATORIES PVT LTD: 1,200
-61. M K GRAPHICS: 1,100
-62. SYNGENE INTERNATIONAL LTD.: 1,013
-63. JAGDISH INDUSTRIES-BNG: 1,000
-64. PARAMOUNT CHEMICALS-BNG: 1,000
-65. M B DYE CHEM: 825
-66. WOOD AND MOULDINGS: 800
-67. MANGALA LAKSHMI TECHNO CRAFT-BNG: 800
-68. MASTER INDUSTRIES-BNG: 715
-69. PHARMA FORCE-BNG: 620
-70. ARIHANT ALUMINIUM CORPORATION: 578
-71. ADCOCK INGRAM LIMITED: 500
-72. KARNATAKA AROMAS: 500
-73. ARON UNIVERSAL LIMITED: 350
-74. SHREE SAI INDUSTRIES-BNG: 300
-75. MOTLEY-BNG: 300
-76. BIOCON PHARMA LIMITED-BNG: 300
-77. M S C CHEMICALS: 275
-78. UNITED CRAFTS-BNG: 250
-79. INDOCEM COLOURS PRIVATE LIMITED-BNG: 250
-80. SALECHA PLYWOOD: 250
-81. HARSHA FAB TEXS-BNG: 250
-82. NIDHI ENTERPRISES-BNG: 250
-83. AGRO INDUSTRIES-BNG: 250
-84. S G ENTERPRISES: 250
-85. U V ENTERPRISES: 250
-86. MEHTA DYE CHEM: 250
-87. JOINERS ENGINEERING-BNG: 150
-88. DOVE PHARMACEUTICALS-BNG: 150
-89. BORN BABY NX-SAK: 0
+| Payment Type | Revenue |
+|---|---:|
+| FOC | 0 |
+| PAID | 26,125 |
+| TBB | 1,564,901 |
+| TO PAY | 579,869 |
 
-### 3. Number of bookings per route (demand)
-
-1. BANGALORE -> BHIWANDI: 98 bookings
-2. HYDERABAD -> VIJAYAWADA: 67 bookings
-3. BANGALORE -> CHENNAI: 31 bookings
-4. BANGALORE -> DAMAN: 26 bookings
-5. HYDERABAD -> NANDED: 9 bookings
-6. BANGALORE -> MUMBAI: 8 bookings
-7. BANGALORE -> HYDERABAD: 3 bookings
-8. SAKINAKA -> BANGALORE: 1 booking
-9. VASHI -> BANGALORE: 1 booking
-10. NELLORE -> NELLORE: 1 booking
-11. BANGALORE -> TARAPUR: 1 booking
-12. BANGALORE -> KOLHAPUR: 1 booking
-13. BANGALORE -> PUNE: 1 booking
-14. HYDERABAD -> NAGPUR: 1 booking
-15. ANANTAPUR -> BANGALORE: 1 booking
-
-### 4. Delivery success rate
-
-- Total Bookings: 250
-- Delivered Count (loaded = 'Y'): 3
-- Delivery Percentage: 1.20%
-
-### 5. Revenue split by payment terms (cash vs credit)
-
-- FOC: 0 revenue
-- PAID: 26,125 revenue
-- TBB: 1,564,901 revenue
-- TO PAY: 579,869 revenue
-
-## Suggestions
+## 💡 Suggestions
 
 - Reduce dependency on credit-based billing by tightening payment follow-up for TBB and TO PAY customers.
 - Review delivery status capture in GC because only 3 bookings are marked loaded = 'Y', which is too low for reliable SLA reporting.
-- Focus sales and retention efforts on the top revenue customers and top booking routes, since they drive most of the business.
-- Validate whether the route and payment data are being maintained consistently before using the dataset for performance dashboards.
+- Focus sales and retention efforts on top revenue customers and top booking routes, as they drive most of the business.
+- Validate route and payment field maintenance before publishing performance dashboards.
