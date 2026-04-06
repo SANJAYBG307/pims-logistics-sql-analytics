@@ -26,23 +26,32 @@ In the competitive logistics industry, data-driven decision-making is crucial fo
 
 ```
 pims_gc_gdm_thp_Projects/
-├── analysis/                    # SQL Scripts & Queries
-│   ├── sql_GPT/                 # Concise KPI Queries (AI-Generated)
-│   └── sql_Verbose/             # Detailed Analytical Queries
-├── reports/                     # Analysis Results & Insights
-│   └── findings/                # Comprehensive Findings Reports
-├── documentation/               # Project Specifications
-│   ├── revenue_customer_intelligence_gc.md
-│   ├── operations_profitability_optimization_gdm.md
-│   └── vendor_cashflow_management_thp.md
+├── sql/
+│   └── kpi-analysis/            # Canonical SQL analysis scripts
+│       ├── 01-gc-revenue-customer-intelligence.sql
+│       ├── 02-gdm-operations-profitability.sql
+│       └── 03-thp-vendor-cashflow.sql
+├── docs/
+│   ├── business-understanding/  # Business scope, KPIs, and questions
+│   │   ├── 01-gc-revenue-customer-intelligence.md
+│   │   ├── 02-gdm-operations-profitability.md
+│   │   └── 03-thp-vendor-cashflow.md
+│   └── dashboard-guides/
+│       ├── power-bi/
+│       └── tableau/
+├── reports/
+│   └── findings/                # Query-result-aligned findings
+│       ├── 01-gc-revenue-customer-intelligence-findings.md
+│       ├── 02-gdm-operations-profitability-findings.md
+│       └── 03-thp-vendor-cashflow-findings.md
 └── README.md                    # This file
 ```
 
 ### Key Deliverables
 
-- **Analytical Queries**: 6 SQL scripts (3 concise + 3 detailed) covering 50+ KPIs
-- **Findings Reports**: 6 comprehensive summaries with business insights
-- **Documentation**: Detailed project briefs with objectives and methodologies
+- **Analytical Queries**: 3 standardized SQL scripts mapped to project KPIs and business questions
+- **Findings Reports**: 3 findings files aligned 1:1 with SQL output sections
+- **Documentation**: 3 business-understanding files plus Power BI and Tableau guide files
 
 ## 🚀 Projects Overview
 
@@ -133,18 +142,15 @@ pims_gc_gdm_thp_Projects/
 3. **Execute Analyses**:
    ```bash
    # PowerShell-safe execution for concise KPI scripts
-   mysql -u root -p -e "source analysis/sql_GPT/project_1_chat_query_gc.sql"
-   mysql -u root -p -e "source analysis/sql_GPT/project_2_chat_query_gdm.sql"
-   mysql -u root -p -e "source analysis/sql_GPT/project_3_chat_query_thp.sql"
-
-   # Optional: run detailed analyses
-   mysql -u root -p -e "source analysis/sql_Verbose/project_1_revenue_customer_intelligence_gc.sql"
+   mysql -u root -p -e "source sql/kpi-analysis/01-gc-revenue-customer-intelligence.sql"
+   mysql -u root -p -e "source sql/kpi-analysis/02-gdm-operations-profitability.sql"
+   mysql -u root -p -e "source sql/kpi-analysis/03-thp-vendor-cashflow.sql"
    ```
 
 4. **Review Results**:
    - Check `reports/findings/` for comprehensive insights
-   - Compare GPT-generated vs. detailed query results
-   - Use dashboard guides under `dashboard_guides/` to create aligned Power BI and Tableau views
+   - Validate that each findings section mirrors the SQL script query sequence
+   - Use dashboard guides under `docs/dashboard-guides/` to create aligned Power BI and Tableau views
 
 ## 📋 Database Schema
 
