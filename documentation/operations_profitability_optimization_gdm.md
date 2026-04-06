@@ -1,72 +1,40 @@
-# Project 2: Operations & Profitability Optimization (GDM Table)
+# Operations & Profitability Optimization Business Understanding
 
-## Objective
+## Business Problem
 
-Evaluate transport efficiency, cost control, and route profitability.
+The GDM operational data records dispatch costs, movement times, truck usage, and load characteristics, but the information needs to be structured into a usable reporting layer. Operations leaders need to understand where transport cost is highest, which routes are delayed, and how effectively fleet capacity is being used.
 
-## Business Questions Covered
+## Stakeholders
 
-- Which routes are most profitable?
-- How effectively are trucks utilized?
-- What are transit time patterns?
-- What is cost per kg trend?
-- How efficient is load utilization?
+* Operations managers, who need visibility into trip efficiency and delays
+* Finance teams, who need transport cost and profitability analysis
+* Logistics planners, who need route and truck utilization insight
+* Analysts and BI users, who need a stable base for operational reporting
 
-## Data Required
+## Business Context
 
-From GDM table:
+This project focuses on the GDM table, which captures dispatch movement details, route information, gross and net weight, truck identifiers, hire expense, and transit duration. It is the operational layer used to measure transport efficiency and route-level performance.
 
-- FromCity, ToCity
-- GdmDate
-- GrossWeight, NetWeight
-- hire_expense
-- days_taken
-- TruckNo
-- gc_count
+## Business Objective
 
-## Key KPIs
+The objective is to evaluate transport cost efficiency and operational productivity so the business can identify profitable routes, improve truck utilization, and reduce delays. Where route profitability is needed, the analysis is linked to GC revenue data using route mapping.
 
-- Cost per KG
-- Profit per Route (Revenue – Cost) (join with GC later)
-- Avg Transit Time
-- Truck Utilization Rate
-- Load Factor (%)
 
-## Analysis Approach
+## Business Questions
 
-### Step 1: Cost Analysis
-Cost per kg = hire_expense / NetWeight
-Track trends over time
+* What is the profit per route after joining GC and GDM?
+* How many trips does each truck complete?
+* What is the total cost per route?
+* What is the average transit time per route?
 
-### Step 2: Route Profitability
-Join with GC (freight)
-Profit = Revenue – Hire Expense
+## KPIs
 
-### Step 3: Transit Time
-Avg days per route
-Identify delayed routes
+* Total Transport Cost: total hire expense across all dispatch records
+* Average Cost per KG: transport cost divided by net weight
+* Average Transit Time: average number of days taken per trip
+* Total Trips: total number of dispatch records
+* Average Load Utilization: average ratio of net weight to gross weight
 
-### Step 4: Fleet Utilization
-Trips per truck
-Identify idle trucks
+## Analytical Focus
 
-### Step 5: Load Utilization
-Compare Gross vs Net weight
-Identify empty capacity
-
-## Expected Insights
-
-- Some high-volume routes are low-profit
-- Trucks not fully utilized
-- Certain routes consistently delayed
-- Cost inefficiencies in specific routes
-
-## Deliverables
-
-- Dashboard:
-  - Cost per kg trend
-  - Route profitability
-  - Transit time comparison
-  - Truck usage
-- SQL joins between GC + GDM
-- Optimization recommendations
+The analysis prioritizes transport cost control, route profitability, fleet utilization, and delay patterns. It also reviews load efficiency to identify unused capacity and operational waste. These outputs support operational dashboards, route optimization, and cost-reduction planning.

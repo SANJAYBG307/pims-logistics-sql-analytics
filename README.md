@@ -49,35 +49,57 @@ pims_gc_gdm_thp_Projects/
 ### 1. Revenue & Customer Intelligence (GC Table)
 **Objective**: Optimize revenue streams and enhance customer relationships through data-driven insights.
 
-**Key Analyses**:
-- Revenue segmentation by customer and route
-- Booking demand concentration across routes
-- Payment mix and credit exposure analysis
-- Delivery percentage tracking using operational status flags
+**KPI set (exact from SQL)**:
+- Total Revenue
+- Total Number of Consignments
+- Total Customers (Consignor)
+- Credit vs Cash Ratio (Payment Type)
+- Average Freight per Consignment
+
+**Business questions (exact from SQL)**:
+- Total Revenue generated
+- Revenue by customer (top customers)
+- Number of bookings per route (demand)
+- Delivery success rate
+- Revenue split by payment terms (cash vs credit)
 
 **Impact**: Confirmed total revenue of 2,170,895 with 98.80% credit-linked revenue, highlighting receivables risk.
 
 ### 2. Operations & Profitability Optimization (GDM Table)
 **Objective**: Streamline logistics operations and maximize profitability through efficiency improvements.
 
-**Key Analyses**:
-- Cost per kg analysis across routes
-- Fleet utilization and capacity optimization
-- Transit time benchmarking and delay identification
-- Route profitability with GC-GDM route mapping
+**KPI set (exact from SQL)**:
+- Total Transport Cost
+- Average Cost per KG
+- Average Transit Time
+- Total Trips (Dispatch Count)
+- Average Load Utilization
+
+**Business questions (exact from SQL)**:
+- Profit per route (joining GC and GDM)
+- Number of trips per truck (utilization)
+- Cost per route
+- Average transit time per route
 
 **Impact**: Revealed 98.59% average load utilization with strong route-level cost and profit variation.
 
 ### 3. Vendor & Cash Flow Management (THP Table)
 **Objective**: Optimize vendor relationships and improve cash flow management.
 
-**Key Analyses**:
-- Vendor spend analysis and concentration risk
-- Payment cycle optimization and aging analysis
-- Monthly hire amount trend analysis
-- Penalty assessment for performance evaluation
+**KPI set (exact from SQL)**:
+- Total Vendor Spend
+- Total Outstanding Payables
+- Average Payment Cycle (Days)
+- Total TDS Deducted
+- Average Hire Rate per KG
 
-**Impact**: Uncovered 3.6-year average payment cycles and vendor dependency risks.
+**Business questions (exact from SQL)**:
+- Total spend per vendor
+- Total outstanding amount
+- Hire amount trend over time
+- Total penalties per vendor
+
+**Impact**: Uncovered a 1,310.3240-day average payment cycle and high vendor concentration risk.
 
 ## 📈 Key Achievements
 

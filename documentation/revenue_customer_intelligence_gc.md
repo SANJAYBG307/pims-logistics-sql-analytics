@@ -1,76 +1,41 @@
-# Project 1: Revenue & Customer Intelligence (GC Table)
+# Revenue & Customer Intelligence Business Understanding
 
-## Objective
+## Business Problem
 
-Analyze customer behavior, revenue drivers, and service performance to improve growth and retention.
+The GC transaction data contains the core revenue and customer activity records for the business, but it is not arranged for fast and consistent analysis. Management needs a reliable reporting view that explains how revenue is generated, which customers and routes drive volume, and how payment terms affect cash collection risk.
 
-## Business Questions Covered
+## Stakeholders
 
-- What are the primary sources of freight revenue?
-- Who are the most valuable customers?
-- Which routes generate highest demand?
-- What is the on-time delivery performance?
-- What is the credit risk based on payment terms?
+* Management, who need a clear view of revenue concentration and growth drivers
+* Sales teams, who need customer and route performance insight
+* Operations teams, who need service and delivery performance visibility
+* Analysts and BI users, who need a clean reporting layer for trend analysis and dashboards
 
-## Data Required
+## Business Context
 
-From GC table:
+This project focuses on the GC table, which captures customer bookings, freight revenue, route movement, delivery status, and payment terms. The table supports commercial analysis across customers, routes, and order timing.
 
-- BookingDate
-- FromCity, ToCity
-- CompanyCode (Customer)
-- Freight
-- Status, Delivered
-- PaymentTerms
-- DeliveryType
+## Business Objective
 
-## Key KPIs
+The goal is to understand what drives freight revenue and customer demand, while also measuring service performance and credit exposure. The analysis should help identify high-value customers, important routes, and risk areas in collections and delivery tracking.
 
-- Total Revenue
-- Revenue by Customer (%)
-- Top 20% Customer Contribution
-- On-Time Delivery %
-- Revenue by Route
-- Credit vs Cash Ratio
 
-## Analysis Approach
+## Business Questions
 
-### Step 1: Revenue Analysis
-Group by customer, route, month
-Identify top contributors
+* What is the total revenue generated?
+* Which customers generate the highest revenue?
+* Which routes generate the most bookings?
+* What is the delivery success rate?
+* What is the revenue split by payment terms?
 
-### Step 2: Customer Segmentation
-Frequency (number of bookings)
-Monetary (total freight)
-Recency (last booking)
+## KPIs
 
-Build a simple RFM model
+* Total Revenue: total freight value generated across all bookings
+* Total Consignments: total number of bookings recorded in GC
+* Total Customers (Consignor): total number of distinct consignors or customer codes
+* Credit vs Cash Ratio (Payment Type): revenue and booking split across Payment values such as TBB, TO PAY, PAID, and FOC
+* Average Freight per Consignment: average revenue generated per booking
 
-### Step 3: Route Performance
-Volume + revenue by route
-Identify high/low demand routes
+## Analytical Focus
 
-### Step 4: Delivery Performance
-Delivered vs total bookings
-Delay analysis
-
-### Step 5: Payment Risk
-% revenue from credit customers
-Identify risky customers
-
-## Expected Insights
-
-- Top 20% customers contribute majority revenue
-- Certain routes dominate business
-- Few routes/branches causing delivery delays
-- High dependency on credit-based customers
-
-## Deliverables
-
-- Dashboard:
-  - Revenue trends
-  - Top customers
-  - Route heatmap
-  - Delivery performance
-- SQL queries (group by, joins later)
-- Summary report (business recommendations)
+The analysis prioritizes total revenue, customer concentration, route demand, delivery success, and payment segmentation. Delivery status data is also reviewed to identify whether operational tracking is reliable enough for SLA or service reporting. These outputs support KPI tracking, sales reporting, and future dashboard development.
